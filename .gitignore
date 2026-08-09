@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Production and test output
+dist/
+coverage/
+
+# TypeScript build information
+*.tsbuildinfo
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+yarn-debug.log*
+yarn-error.log*
+
+# Yarn caches
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
