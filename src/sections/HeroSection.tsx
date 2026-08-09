@@ -67,7 +67,7 @@ export function HeroSection() {
                     Signature bake
                   </p>
                   <p className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
-                      Signature Cookie Tin Boxes
+                    Signature Cookie Tin Boxes
                   </p>
                 </div>
                 <span className="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur">

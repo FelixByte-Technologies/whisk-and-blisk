@@ -38,8 +38,16 @@ body {
 
 .texture {
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(207,124,116,.08), transparent 24rem),
-    radial-gradient(circle at 80% 40%, rgba(215,169,90,.09), transparent 28rem);
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(207, 124, 116, 0.08),
+      transparent 24rem
+    ),
+    radial-gradient(
+      circle at 80% 40%,
+      rgba(215, 169, 90, 0.09),
+      transparent 28rem
+    );
 }
 
 .soft-shadow {
@@ -47,15 +55,29 @@ body {
 }
 
 .reveal {
-  animation: reveal .7s ease both;
+  animation: reveal 0.7s ease both;
 }
 
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
