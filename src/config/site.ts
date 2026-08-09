@@ -8,4 +8,4 @@ export const navigationItems = [
 const orderMessage =
   'Hi Whisk & Blisk! I would love to place an order. Please share today’s availability and ordering details.'
 
-export const whatsappHref = `https://wa.me/?text=${encodeURIComponent(orderMessage)}`
+export const whatsappHref = `https://wa.me/919547196947?text=${encodeURIComponent(orderMessage)}`

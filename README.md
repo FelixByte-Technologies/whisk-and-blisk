@@ -23,7 +23,7 @@ yarn preview
 - Product content lives in `src/App.tsx` in the `products` array.
 - Images live under `public/images/`.
 - Brand colours and fonts are defined in `src/index.css`.
-- Replace the generic `wa.me/?text=...` link in `src/App.tsx` with the client’s WhatsApp number for direct ordering, e.g. `https://wa.me/91XXXXXXXXXX?text=...`.
+- The WhatsApp ordering number and prefilled message are configured in `src/config/site.ts`.
 - Replace placeholder social links with the client’s real Instagram/social handles when available.
 
 ## Notes
