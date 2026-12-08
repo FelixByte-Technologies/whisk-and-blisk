@@ -1,67 +1,89 @@
-import { ArrowRight } from "lucide-react";
-import { useMemo, useState } from "react";
-import { ProductCard } from "../components/ProductCard";
-import { SectionHeading } from "../components/SectionHeading";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { useState } from "react";
 import { WhatsAppLink } from "../components/WhatsAppLink";
 import { products } from "../data/content";
 import { productCategories, type ProductFilter } from "../types/product";
 
-const filters: readonly ProductFilter[] = ["All", ...productCategories];
+const filters: ProductFilter[] = ["All", ...productCategories];
 
 export function MenuSection() {
-  const [activeFilter, setActiveFilter] = useState<ProductFilter>("All");
-  const visibleProducts = useMemo(
-    () =>
-      activeFilter === "All"
-        ? products
-        : products.filter((product) => product.category === activeFilter),
-    [activeFilter],
-  );
+  const [filter, setFilter] = useState<ProductFilter>("All");
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const visibleProducts = filter === "All"
+    ? products
+    : products.filter((product) => product.category === filter);
+  const selectedProduct = visibleProducts[selectedIndex];
 
-  const filterControls = (
-    <div
-      className="flex max-w-full gap-2 overflow-x-auto pb-1"
-      aria-label="Filter products"
-    >
-      {filters.map((filter) => (
-        <button
-          key={filter}
-          type="button"
-          onClick={() => setActiveFilter(filter)}
-          aria-pressed={activeFilter === filter}
-          className={`whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition ${activeFilter === filter ? "bg-cocoa-700 text-white" : "border border-cocoa-900/10 bg-white text-cocoa-700 hover:border-cocoa-500/40"}`}
-        >
-          {filter}
-        </button>
-      ))}
-    </div>
-  );
+  function selectFilter(nextFilter: ProductFilter) {
+    setFilter(nextFilter);
+    setSelectedIndex(0);
+  }
 
   return (
-    <section
-      id="menu"
-      className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-28"
-    >
-      <SectionHeading
-        eyebrow="The bake counter"
-        title="Made for cravings, gifting & celebrating."
-        description="Browse customer favourites and signature treats. Custom flavours and celebration orders can be discussed on WhatsApp."
-        action={filterControls}
-      />
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {visibleProducts.map((product) => (
-          <ProductCard key={product.name} product={product} />
-        ))}
+    <section id="menu" className="bakery-menu">
+      <div className="bakery-menu-top">
+        <h2>At the <em>counter.</em></h2>
+        <p>Small batches, baked to order.<br />Custom flavours available on WhatsApp.</p>
       </div>
-      <div className="mt-10 rounded-[1.75rem] bg-sage-100 px-6 py-5 sm:flex sm:items-center sm:justify-between sm:px-8">
-        <p className="text-sm leading-6 text-cocoa-700">
-          <strong className="text-cocoa-900">Brookie tin sizes:</strong> Small
-          tins start at ₹280. Bigger 5-inch tins range from ₹600–₹695 depending
-          on flavour.
-        </p>
-        <WhatsAppLink className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-cocoa-700 sm:mt-0">
-          Get full menu <ArrowRight size={16} />
-        </WhatsAppLink>
+
+      <div className="bakery-counter">
+        {selectedProduct && (
+          <figure className="counter-photo" key={selectedProduct.name}>
+            <div className="counter-photo-frame">
+              <img src={selectedProduct.image} alt={selectedProduct.name} loading="lazy" />
+            </div>
+            <figcaption>
+              <span className="bakery-label">{selectedProduct.category}</span>
+              <span className="counter-photo-name">{selectedProduct.name}</span>
+            </figcaption>
+          </figure>
+        )}
+
+        <div className="counter-panel">
+          <div className="bakery-filters" role="group" aria-label="Filter the menu">
+            {filters.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={filter === item}
+                onClick={() => selectFilter(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+          <div className="counter-list">
+            {visibleProducts.map((product, index) => {
+              const isSelected = selectedIndex === index;
+              const detailsId = `bake-details-${index}`;
+
+              return (
+                <article key={product.name} className="counter-item" data-selected={isSelected}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isSelected}
+                      aria-controls={detailsId}
+                      onClick={() => setSelectedIndex(index)}
+                    >
+                      <span>{product.name}</span>
+                      <ChevronDown size={18} aria-hidden="true" />
+                    </button>
+                  </h3>
+                  <div id={detailsId} hidden={!isSelected} className="counter-details">
+                    <p>{product.description}</p>
+                    <div className="counter-order">
+                      <strong>{product.price}</strong>
+                      <WhatsAppLink aria-label={`Order ${product.name} on WhatsApp`}>
+                        Order on WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
+                      </WhatsAppLink>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

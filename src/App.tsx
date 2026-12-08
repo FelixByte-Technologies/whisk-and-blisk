@@ -5,15 +5,14 @@ import { GallerySection } from "./sections/GallerySection";
 import { HeroSection } from "./sections/HeroSection";
 import { MenuSection } from "./sections/MenuSection";
 import { OrderSection } from "./sections/OrderSection";
-import { TrustBar } from "./sections/TrustBar";
 
 function App() {
   return (
-    <div id="top" className="overflow-x-hidden bg-cream-50">
+    <div id="top" className="bakery">
+      <a href="#main" className="skip-link">Skip to content</a>
       <SiteHeader />
-      <main>
+      <main id="main">
         <HeroSection />
-        <TrustBar />
         <MenuSection />
         <AboutSection />
         <GallerySection />

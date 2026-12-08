@@ -6,7 +6,6 @@ export const products: Product[] = [
     description:
       "Fudgy brownie meets soft-baked cookie with milk & white chocolate in every bite.",
     price: "From ₹280",
-    badge: "Bestseller",
     image: "/images/brownies.png",
     category: "Brookies",
   },
@@ -23,7 +22,6 @@ export const products: Product[] = [
     description:
       "Chocolate-hazelnut indulgence made for gifting, sharing, or not sharing at all.",
     price: "From ₹310",
-    badge: "Gift favourite",
     image: "/images/heart-cookies.png",
     category: "Brookies",
   },
