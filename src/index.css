@@ -187,14 +187,14 @@ body {
   aspect-ratio: 1.2;
   clip-path: polygon(14% 18%, 58% 0, 87% 20%, 100% 68%, 68% 100%, 20% 90%, 0 60%);
   background: radial-gradient(at 70% 15%, #d79257, #89502e 55%, #3f1e15);
-  opacity: .68;
+  opacity: .5;
   animation: crumb-drift ease-in-out infinite alternate paused;
 }
 .brookie-crumbs[data-visible="true"] span { animation-play-state: running; }
 
 @keyframes crumb-drift {
-  from { transform: translate(-4px, 6px) rotate(-18deg); }
-  to { transform: translate(var(--drift-x), -8px) rotate(23deg); }
+  from { transform: translate(-3px, 4px) rotate(-12deg); }
+  to { transform: translate(var(--drift-x), -5px) rotate(14deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -303,18 +303,21 @@ body {
   background: #3c1b29;
   color: var(--paper);
   box-shadow: 0 24px 40px -28px #2c1123b8;
-  animation: counter-reveal .24s ease both;
 }
 
 .counter-photo-frame {
+  position: relative;
+  aspect-ratio: 1.19;
   overflow: hidden;
   border-radius: clamp(.7rem, 1.45vw, 1.5rem);
   background: #57313c;
 }
 
 .counter-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 1.19;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -331,7 +334,7 @@ body {
   line-height: 1;
 }
 
-@keyframes counter-reveal { from { opacity: .55; } to { opacity: 1; } }
+
 
 .counter-panel {
   padding: clamp(.85rem, 2vw, 1.6rem);
@@ -365,7 +368,7 @@ body {
 }
 
 .counter-list { display: grid; gap: .28rem; }
-.counter-item { border-radius: .85rem; }
+.counter-item { border-radius: .85rem; transition: background-color .25s ease; }
 .counter-item + .counter-item:not([data-selected="true"]) { border-top: 1px solid var(--panel-line); }
 .counter-item[data-selected="true"] { background: var(--selected-background); }
 
@@ -385,9 +388,10 @@ body {
 }
 
 .counter-item button:focus-visible { outline-offset: -3px; }
-.counter-item button svg { flex: none; color: var(--section-accent); }
+.counter-item button svg { flex: none; color: var(--section-accent); transition: transform .25s ease; }
 .counter-item button:hover { color: var(--section-accent); }
 .counter-item[data-selected="true"] button svg { transform: rotate(180deg); }
+.counter-details-motion { overflow: clip; }
 .counter-details { padding: .1rem .7rem .8rem; font-size: .84rem; }
 .counter-details p { max-width: 38ch; color: var(--section-muted); line-height: 1.45; }
 
@@ -533,24 +537,50 @@ body {
 @media (max-width: 760px) {
   .bakery-header { grid-template-columns: 1fr auto; min-height: 4.5rem; }
   .bakery-header nav { display: none; }
-  .bakery-hero { min-height: max(43rem, 92svh); padding-top: 6rem; }
-  .bakery-hero-art { inset: 1.5rem 0 12%; }
-  .brookie-cover { object-position: 68% 50%; }
-  .brookie-crumbs { inset: 12% 8% 35% 22%; }
+  .bakery-hero { min-height: max(43rem, 92svh); padding-top: 6rem; text-align: center; }
+  .bakery-hero-art { inset: 0 0 12%; }
+  .brookie-cover { object-position: 76% 46%; }
+  .brookie-crumbs { inset: 12% 10% 35%; }
   .bakery-hero::after {
-    background: linear-gradient(0deg, #170b15 4%, #170b15b0 32%, transparent 68%, #170b1540);
+    background: linear-gradient(0deg, #170b15 4%, #170b15d4 35%, transparent 70%, #170b156b);
   }
   .bakery-hero-copy { padding-bottom: 1.7rem; }
-  .bakery-hero h1 { font-size: clamp(4.15rem, 13.5vw, 7rem); }
-  .bakery-menu-top { align-items: start; flex-direction: column; }
+  .bakery-hero-copy > p:last-child { margin-inline: auto; }
+  .bakery-hero h1 { font-size: clamp(3.75rem, 14vw, 7rem); }
+  .bakery-hero-bottom { justify-content: center; }
+  .bakery-menu-top { align-items: center; flex-direction: column; text-align: center; }
+  .bakery-menu-top p { border-left: 0; padding-left: 0; }
+  .bakery-filters { justify-content: center; }
   .bakery-counter, .kitchen { grid-template-columns: 1fr; }
-  .counter-photo img { aspect-ratio: 1.6; }
-  .kitchen-copy { grid-row: 1; }
-  .kitchen-feature { max-width: 30rem; }
+  .counter-photo-frame { aspect-ratio: 1.6; }
+  .kitchen-copy { grid-row: 1; text-align: center; }
+  .kitchen-copy > p:not(.bakery-label) { margin-inline: auto; }
+  .kitchen-feature { width: min(100%, 30rem); justify-self: center; }
   .kitchen-photo { aspect-ratio: 1.11; }
+  .bakery-gallery { text-align: center; }
   .gallery-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .gallery-photo, .gallery-photo:nth-child(3) { grid-column: span 1; }
   .gallery-photo:first-child { grid-column: span 2; }
   .gallery-photo:nth-child(n + 2) img { aspect-ratio: 1.12; }
-  .bakery-order { grid-template-columns: 1fr; }
+  .bakery-order { grid-template-columns: 1fr; text-align: center; }
+  .order-note { width: min(100%, 28rem); justify-self: center; }
+  .order-note > img, .order-note p { margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bakery-hero-copy > *,
+  .bakery-hero-bottom .bakery-button {
+    animation: bakery-enter .6s cubic-bezier(.22, .75, .28, 1) both;
+  }
+
+  .bakery-hero h1 { animation-delay: .05s; }
+  .bakery-hero-copy > p:last-child { animation-delay: .12s; }
+  .bakery-hero-bottom .bakery-button { animation-delay: .18s; }
+
+  .bakery-hero-bottom .bakery-button:focus-visible { animation: none; }
+}
+
+@keyframes bakery-enter {
+  from { opacity: .65; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }

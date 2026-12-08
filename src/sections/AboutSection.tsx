@@ -1,17 +1,22 @@
+import { motion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 
+import { useScrollReveal } from "../lib/motion";
+
 export function AboutSection() {
+  const reveal = useScrollReveal();
+
   return (
     <section className="kitchen" id="about">
-      <figure className="kitchen-feature">
+      <motion.figure className="kitchen-feature" {...reveal}>
         <img
           className="kitchen-photo"
-          src="/images/chocolate-strawberry.png"
-          alt="Chocolate dessert topped with strawberries"
+          src="/images/fruit-cake.png"
+          alt="Fresh fruit celebration cake"
           loading="lazy"
         />
-      </figure>
-      <div className="kitchen-copy">
+      </motion.figure>
+      <motion.div className="kitchen-copy" {...reveal}>
         <p className="bakery-label">From Nikita’s kitchen</p>
         <h2>Home baked.<br /><em>South Bangalore.</em></h2>
         <p>
@@ -22,7 +27,7 @@ export function AboutSection() {
         <a className="bakery-text-link" href="#gallery">
           See what’s been baking <ArrowDownRight size={19} aria-hidden="true" />
         </a>
-      </div>
+      </motion.div>
     </section>
   );
 }

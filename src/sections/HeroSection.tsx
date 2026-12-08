@@ -1,13 +1,13 @@
 import { ArrowDown } from "lucide-react";
 import { type CSSProperties, useEffect, useRef } from "react";
 
-const crumbs = Array.from({ length: 16 }, (_, index) => ({
+const crumbs = Array.from({ length: 10 }, (_, index) => ({
   left: `${(index * 37) % 100}%`,
   top: `${(index * 61 + 12) % 100}%`,
-  width: `${2 + (index % 5)}px`,
-  "--drift-x": `${index % 2 === 0 ? 9 : -9}px`,
+  width: `${2 + (index % 3)}px`,
+  "--drift-x": `${index % 2 === 0 ? 5 : -5}px`,
   animationDelay: `${-index * 0.49}s`,
-  animationDuration: `${6 + (index % 4) * 0.7}s`,
+  animationDuration: `${8 + (index % 4) * 0.8}s`,
 } satisfies CSSProperties & { "--drift-x": string }));
 
 export function HeroSection() {
