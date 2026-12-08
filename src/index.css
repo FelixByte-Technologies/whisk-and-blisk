@@ -5,14 +5,14 @@
 }
 
 html {
+  color-scheme: light dark;
+  background: #1d0e17;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  background: #fff7e9;
-  color: #321d24;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -41,10 +41,41 @@ body {
   --cover: #1d0e17;
   --paper: #f4ebdc;
   --apricot: #f4ad87;
+  --section-text: var(--ink);
+  --section-accent: #8a304a;
+  --section-muted: #5c3b45;
+  --menu-background: radial-gradient(ellipse at 0 0, #f7d9c5, transparent 68%), #f7eee2;
+  --gallery-background: #f4e9e3;
+  --panel-background: #fff9f1;
+  --selected-background: #f4dbce;
+  --hover-background: #f5dfd2;
+  --panel-line: #7d3a3d26;
+  --control-line: #4f283480;
+  --control-fill: #5b2940;
+  --control-text: #fff8f0;
+  --note-background: #fff2e3;
   --gutter: clamp(1.25rem, 5vw, 5.6rem);
   --editorial: "Instrument Serif", Georgia, serif;
   background: var(--paper);
   color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .bakery {
+    --section-text: #f6e8e0;
+    --section-accent: #ffb697;
+    --section-muted: #dbc0c7;
+    --menu-background: radial-gradient(ellipse at 0 0, #452336, transparent 68%), #24131f;
+    --gallery-background: #2c1826;
+    --panel-background: #342030;
+    --selected-background: #583347;
+    --hover-background: #4a2c3e;
+    --panel-line: #e7b8c033;
+    --control-line: #dbafbc80;
+    --control-fill: #f4ad87;
+    --control-text: #25131d;
+    --note-background: #492b3e;
+  }
 }
 
 .bakery :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
@@ -59,6 +90,7 @@ body {
   left: .75rem;
   padding: .65rem 1rem;
   background: var(--apricot);
+  color: var(--ink);
   opacity: 0;
   pointer-events: none;
   transform: translateY(-200%);
@@ -219,7 +251,8 @@ body {
 }
 
 .bakery-menu {
-  background: radial-gradient(ellipse at 0 0, #f7d9c5, transparent 68%), #f7eee2;
+  background: var(--menu-background);
+  color: var(--section-text);
 }
 
 .bakery-menu-top {
@@ -240,14 +273,14 @@ body {
 
 .bakery-menu h2 em,
 .bakery-gallery h2 em {
-  color: #8a304a;
+  color: var(--section-accent);
 }
 
 .bakery-menu-top p {
   max-width: 17rem;
-  border-left: 2px solid #a94955;
+  border-left: 2px solid var(--section-accent);
   padding-left: 1rem;
-  color: #5c3b45;
+  color: var(--section-muted);
   font-size: .9rem;
   line-height: 1.55;
 }
@@ -302,8 +335,8 @@ body {
 
 .counter-panel {
   padding: clamp(.85rem, 2vw, 1.6rem);
-  border: 1px solid #7d3a3d16;
-  background: #fff9f1;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-background);
   box-shadow: 0 18px 35px -30px #46222d88;
 }
 
@@ -317,24 +350,24 @@ body {
 .bakery-filters button {
   min-height: 2.55rem;
   padding: .45rem .75rem;
-  border: 1px solid #4f283440;
+  border: 1px solid var(--control-line);
   border-radius: 2rem;
-  color: #552d3c;
+  color: var(--section-text);
   font-size: .78rem;
   font-weight: 650;
 }
 
-.bakery-filters button:hover { background: #f5dfd2; }
+.bakery-filters button:hover { background: var(--hover-background); }
 .bakery-filters button[aria-pressed="true"] {
-  border-color: #5b2940;
-  background: #5b2940;
-  color: #fff8f0;
+  border-color: var(--control-fill);
+  background: var(--control-fill);
+  color: var(--control-text);
 }
 
 .counter-list { display: grid; gap: .28rem; }
 .counter-item { border-radius: .85rem; }
-.counter-item + .counter-item:not([data-selected="true"]) { border-top: 1px solid #572a3914; }
-.counter-item[data-selected="true"] { background: #f4dbce; }
+.counter-item + .counter-item:not([data-selected="true"]) { border-top: 1px solid var(--panel-line); }
+.counter-item[data-selected="true"] { background: var(--selected-background); }
 
 .counter-item button {
   display: flex;
@@ -352,11 +385,11 @@ body {
 }
 
 .counter-item button:focus-visible { outline-offset: -3px; }
-.counter-item button svg { flex: none; color: #89465a; }
-.counter-item button:hover { color: #8a304a; }
+.counter-item button svg { flex: none; color: var(--section-accent); }
+.counter-item button:hover { color: var(--section-accent); }
 .counter-item[data-selected="true"] button svg { transform: rotate(180deg); }
 .counter-details { padding: .1rem .7rem .8rem; font-size: .84rem; }
-.counter-details p { max-width: 38ch; color: #573842; line-height: 1.45; }
+.counter-details p { max-width: 38ch; color: var(--section-muted); line-height: 1.45; }
 
 .counter-order {
   display: flex;
@@ -378,7 +411,7 @@ body {
 }
 
 .counter-order a { min-height: 2rem; }
-.counter-order a:hover { color: #8a304a; }
+.counter-order a:hover { color: var(--section-accent); }
 
 .kitchen {
   display: grid;
@@ -412,7 +445,8 @@ body {
 .bakery-text-link { margin-top: 1.25rem; color: #ffd6b9; }
 
 .bakery-gallery {
-  background: #f4e9e3;
+  background: var(--gallery-background);
+  color: var(--section-text);
 }
 
 .bakery-gallery h2 {
@@ -441,7 +475,7 @@ body {
 .gallery-photo:nth-child(3) img { aspect-ratio: 1.43; }
 .gallery-photo figcaption {
   padding: .55rem .2rem .1rem;
-  color: #5f3848;
+  color: var(--section-muted);
   font-size: .8rem;
   line-height: 1.35;
 }
@@ -461,8 +495,9 @@ body {
 .order-note {
   padding: clamp(1.4rem, 3.2vw, 3.2rem);
   border-radius: 1.5rem;
-  background: #fff2e3;
-  color: var(--ink);
+  border: 1px solid var(--panel-line);
+  background: var(--note-background);
+  color: var(--section-text);
   box-shadow: 0 20px 45px -24px #1e0d18d9;
 }
 .order-note > img { width: clamp(3.75rem, 6vw, 6rem); border-radius: 50%; }
@@ -477,12 +512,12 @@ body {
   max-width: none;
   margin-top: .9rem;
   padding-top: .8rem;
-  border-top: 1px dashed #6b3e506b;
-  color: #673e4f;
+  border-top: 1px dashed var(--control-line);
+  color: var(--section-muted);
   font-size: .79rem;
 }
-.order-note .bakery-button { margin-top: 1rem; background: #642b42; color: #fff8ef; }
-.order-note .bakery-button:hover { background: #3b1729; }
+.order-note .bakery-button { margin-top: 1rem; background: var(--control-fill); color: var(--control-text); }
+.order-note .bakery-button:hover { filter: brightness(.87); }
 
 .bakery-footer {
   display: flex;
